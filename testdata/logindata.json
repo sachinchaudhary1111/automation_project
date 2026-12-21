@@ -1,0 +1,16 @@
+
+
+[
+    {
+        "email": "sachinchaudharyror8@gmail.com",
+        "password": "PIKIcc@100"
+    },
+    {
+        "email": "invaliduser@gmail.com",
+        "password": "WrongPassword123"
+    },
+    {
+        "email": "",
+        "password": ""
+    }
+]
