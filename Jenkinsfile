@@ -1,0 +1,61 @@
+pipeline {
+    agent any
+
+   environment {
+    BASEURL=https://www.automationexercise.com
+    EMAIL=sachinchaudharyror@gmail.com
+    PASSWORD=PIKIcc@100
+
+    CARD_NAME=sachin Chaudhary
+    CARD_NUMBER=4111111111111111
+    CARD_CVC=123
+    CARD_MONTH=12
+    CARD_YEAR=2029
+}
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Getting project from GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'node -v'
+                bat 'npm -v'
+                bat 'npm ci'
+            }
+        }
+
+        stage('Install Playwright Browsers') {
+            steps {
+                bat 'npx playwright install'
+            }
+        }
+
+        stage('Execute Playwright Tests') {
+            steps {
+                bat 'npx playwright test'
+            }
+        }
+    }
+
+    post {
+        always {
+            //for Report             
+                publishHTML([
+    allowMissing: false,
+    alwaysLinkToLastBuild: true,
+    keepAll: true,
+    reportDir: 'playwright-report',
+    reportFiles: 'index.html',
+    reportName: 'Playwright Report',
+    useWrapperFileDirectly: true
+])
+            archiveArtifacts artifacts: 'playwright-report/**, test-results/**',
+                             allowEmptyArchive: true
+        }
+    }
+}
