@@ -1,19 +1,22 @@
+
 pipeline {
     agent any
 
-   environment {
-    BASEURL='https://www.automationexercise.com'
-    EMAIL='sachinchaudharyror@gmail.com'
-    PASSWORD=credentials('automation_secret_password')
+    environment {
+        BASEURL = 'https://www.automationexercise.com'
+        EMAIL = 'sachinchaudharyror@gmail.com'
 
-    CARD_NAME=sachin Chaudhary
-    CARD_NUMBER=4111111111111111
-    CARD_CVC=123
-    CARD_MONTH=12
-    CARD_YEAR=2029
-}
+        PASSWORD = credentials('automation_secret_password')
+
+        CARD_NAME = 'Sachin Chaudhary'
+        CARD_NUMBER = '4111111111111111'
+        CARD_CVC = '123'
+        CARD_MONTH = '12'
+        CARD_YEAR = '2029'
+    }
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Getting project from GitHub'
@@ -44,18 +47,25 @@ pipeline {
 
     post {
         always {
-            //for Report             
-                publishHTML([
-    allowMissing: false,
-    alwaysLinkToLastBuild: true,
-    keepAll: true,
-    reportDir: 'playwright-report',
-    reportFiles: 'index.html',
-    reportName: 'Playwright Report',
-    useWrapperFileDirectly: true
-])
-            archiveArtifacts artifacts: 'playwright-report/**, test-results/**',
-                             allowEmptyArchive: true
+            script {
+                node {
+                    echo 'Publishing Playwright Report'
+
+                    publishHTML(target: [
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'playwright-report',
+                        reportFiles: 'index.html',
+                        reportName: 'Playwright Report'
+                    ])
+
+                    archiveArtifacts(
+                        artifacts: 'playwright-report/**, test-results/**',
+                        allowEmptyArchive: true
+                    )
+                }
+            }
         }
     }
 }
