@@ -6,7 +6,7 @@ pipeline {
         BASEURL = 'https://www.automationexercise.com'
         EMAIL = 'sachinchaudharyror@gmail.com'
 
-        PASSWORD = credentials('automation_secret_password')
+        PASSWORD = credentials('automation_secret_pass')
 
         CARD_NAME = 'Sachin Chaudhary'
         CARD_NUMBER = '4111111111111111'
