@@ -2,7 +2,7 @@ pipeline {
     agent any
 
    environment {
-    BASEURL=https://www.automationexercise.com
+    BASEURL='https://www.automationexercise.com'
     EMAIL=sachinchaudharyror@gmail.com
     PASSWORD=credentials('automation_secret_password')
 
