@@ -3,7 +3,7 @@ pipeline {
 
    environment {
     BASEURL='https://www.automationexercise.com'
-    EMAIL=sachinchaudharyror@gmail.com
+    EMAIL='sachinchaudharyror@gmail.com'
     PASSWORD=credentials('automation_secret_password')
 
     CARD_NAME=sachin Chaudhary
