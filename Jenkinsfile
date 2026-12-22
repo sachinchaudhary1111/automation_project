@@ -4,7 +4,7 @@ pipeline {
    environment {
     BASEURL=https://www.automationexercise.com
     EMAIL=sachinchaudharyror@gmail.com
-    PASSWORD=PIKIcc@100
+    PASSWORD=credentials('automation_secret_password')
 
     CARD_NAME=sachin Chaudhary
     CARD_NUMBER=4111111111111111
