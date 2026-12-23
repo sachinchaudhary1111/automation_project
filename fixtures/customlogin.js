@@ -16,7 +16,7 @@ export const test = base.extend({
         // Open login page
         await loginPage.openLoginPage();
 
-        // Perform login
+        //Perform login
         await loginPage.login(
             process.env.EMAIL,
             process.env.PASSWORD
@@ -38,9 +38,9 @@ export const test = base.extend({
 
         await use(homePage);
     },
-    productsPage: async ({ loginPage }, use) => {
+    productsPage: async ({ page,loginPage }, use) => {
 
-        const productsPage = new ProductsPage(loginPage.page);
+        const productsPage = new ProductsPage(page);
 
         // Navigate to Products page after login
         await productsPage.openProductsPage();
@@ -60,10 +60,10 @@ checkoutPage: async ({ page, loginPage }, use) => {
 
         const checkoutPage = new CheckoutPage(page);
 
-        // Login is completed through the loginPage fixture
+        // Open products page
         await checkoutPage.openProductsPage();
 
-        // Add a product and open the cart
+        // Add product to cart
         await checkoutPage.addProductToCart();
 
         await use(checkoutPage);

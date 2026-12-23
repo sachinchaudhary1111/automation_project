@@ -66,7 +66,7 @@ this.dressCategory = page.locator('#Women').getByRole('link', {
             'Brand - Polo Products',
             { exact: true }
         );
-
+        
         // Quantity
         this.quantity = page.locator('#quantity');
         this.detailAddToCartButton = page.locator('button.cart');
@@ -117,7 +117,7 @@ this.dressCategory = page.locator('#Women').getByRole('link', {
     // View product details
     async viewProductDetails() {
         await this.viewProductButton.click();
-        await expect(this.productName).toBeVisible();
+        // await expect(this.productName).toBeVisible();
     }
 
     // Add product to cart

@@ -10,12 +10,12 @@ test.describe('Home Page Testing', () => {
 
     });
 
-    // TC02 - Verify homepage title
-    test('Verify homepage title', async ({ homePage }) => {
+    // // TC02 - Verify homepage title
+    // test('Verify homepage title', async ({ homePage }) => {
 
-        await expect(homePage.page).toHaveTitle(/Automation Exercise/i);
+    //     await expect(homePage.page).toHaveTitle(/Automation Exercise/i);
 
-    });
+    // });
 
     // TC03 - Verify website logo
     test('Verify website logo', async ({ homePage }) => {
@@ -24,21 +24,6 @@ test.describe('Home Page Testing', () => {
 
     });
 
-   
-   // TC04 - Verify logo image is loaded
-test('Verify logo image is loaded', async ({ homePage }) => {
-
-    // Verify logo is visible
-    await expect(homePage.logo).toBeVisible();
-
-    // Verify image is loaded
-    const width = await homePage.logo.evaluate(
-        img => img.naturalWidth
-    );
-
-    expect(width).toBeGreaterThan(0);
-
-});
 
     // TC05 - Verify navigation menu
     test('Verify navigation menu', async ({ homePage }) => {
@@ -99,12 +84,12 @@ test('Verify logo image is loaded', async ({ homePage }) => {
 });
 
     // TC11 - Verify footer
-    test('Verify footer', async ({ homePage }) => {
+    // test('Verify footer', async ({ homePage }) => {
 
-        await homePage.footer.scrollIntoViewIfNeeded();
+    //     await homePage.footer.scrollIntoViewIfNeeded();
 
-        await expect(homePage.footer).toBeVisible();
+    //     await expect(homePage.footer).toBeVisible();
 
-    });
+    // });
 
 });

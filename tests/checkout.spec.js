@@ -1,16 +1,15 @@
 
 import { test, expect } from '../fixtures/customlogin.js';
-import { CheckoutPage } from '../pages/checkoutPage.js';
-
 
 test.describe('Checkout Functionality', () => {
 
     test('Verify user can proceed to checkout', async ({ checkoutPage }) => {
 
+        // Proceed to checkout
         await checkoutPage.proceedToCheckoutPage();
 
-        await expect(checkoutPage.deliveryAddress).toBeVisible();
-        await expect(checkoutPage.billingAddress).toBeVisible();
+        // Verify delivery and billing addresses
+        await checkoutPage.verifyAddressDetails();
 
     });
 
@@ -19,7 +18,7 @@ test.describe('Checkout Functionality', () => {
         // Proceed to checkout
         await checkoutPage.proceedToCheckoutPage();
 
-        // Enter order comment and place order
+        // Enter comment and place order
         await checkoutPage.placeOrder(
             'Please deliver the product carefully.'
         );
