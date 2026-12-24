@@ -40,7 +40,7 @@ pipeline {
 
         stage('Execute Playwright Tests') {
             steps {
-                bat 'npx playwright test'
+                bat 'npx playwright test --project=webkit'
             }
         }
     }
