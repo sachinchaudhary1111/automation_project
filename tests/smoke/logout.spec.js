@@ -1,6 +1,6 @@
 
 import { test, expect } from '../../fixtures/customlogin.js';
-import { LogoutPage } from '../../pages/logoutPage.js';
+import { LogoutPage } from '../../pages/logoutpage.js';
 
 test.describe('Logout Functionality', () => {
 
