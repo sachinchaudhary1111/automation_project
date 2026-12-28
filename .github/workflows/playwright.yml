@@ -15,7 +15,7 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
-    - name: copy .env file
+    - name: Create .env file
       run: cp .env.example .env
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
