@@ -1,24 +1,30 @@
 
 import { test, expect } from '../fixtures/customlogin.js';
+import { CheckoutPage } from '../pages/checkoutPage.js';
+
 
 test.describe('Checkout Functionality', () => {
 
-    test('Verify user can proceed to checkout', async ({ checkoutPage }) => {
+    
+test('Verify user can proceed to checkout', async ({ checkoutPage }) => {
 
-        // Proceed to checkout
-        await checkoutPage.proceedToCheckoutPage();
+    // Navigate from cart to checkout page
+    await checkoutPage.proceedToCheckoutPage();
 
-        // Verify delivery and billing addresses
-        await checkoutPage.verifyAddressDetails();
+    // Verify delivery address
+    await expect(checkoutPage.deliveryAddress).toBeVisible();
 
-    });
+    // Verify billing address
+    await expect(checkoutPage.billingAddress).toBeVisible();
+
+});
+
+
 
     test('Verify user can place an order', async ({ checkoutPage }) => {
 
-        // Proceed to checkout
         await checkoutPage.proceedToCheckoutPage();
 
-        // Enter comment and place order
         await checkoutPage.placeOrder(
             'Please deliver the product carefully.'
         );
@@ -26,19 +32,19 @@ test.describe('Checkout Functionality', () => {
         // Verify payment page
         await expect(checkoutPage.nameOnCard).toBeVisible();
 
+        await expect(checkoutPage.cardNumber).toBeVisible();
+
     });
+
 
     test('Verify successful order confirmation', async ({ checkoutPage }) => {
 
-        // Proceed to checkout
         await checkoutPage.proceedToCheckoutPage();
 
-        // Place order
         await checkoutPage.placeOrder(
             'Please deliver the product carefully.'
         );
 
-        // Enter payment details
         await checkoutPage.enterPaymentDetails(
             process.env.CARD_NAME,
             process.env.CARD_NUMBER,
@@ -47,8 +53,12 @@ test.describe('Checkout Functionality', () => {
             process.env.CARD_YEAR
         );
 
-        // Confirm payment
         await checkoutPage.confirmOrder();
+
+        // Verify successful order
+        await expect(checkoutPage.orderPlacedMessage).toBeVisible();
+
+        await expect(checkoutPage.orderConfirmation).toBeVisible();
 
     });
 

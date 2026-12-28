@@ -58,16 +58,15 @@ export const test = base.extend({
     },
 checkoutPage: async ({ page, loginPage }, use) => {
 
-        const checkoutPage = new CheckoutPage(page);
+    const checkoutPage = new CheckoutPage(page);
 
-        // Open products page
-        await checkoutPage.openProductsPage();
+    // Login is handled by loginPage fixture
 
-        // Add product to cart
-        await checkoutPage.addProductToCart();
+    // Add product and open cart
+    await checkoutPage.addProductToCart();
 
-        await use(checkoutPage);
-    },
+    await use(checkoutPage);
+},
       logoutPage: async ({ page, loginPage }, use) => {
 
         const logoutPage = new LogoutPage(page);

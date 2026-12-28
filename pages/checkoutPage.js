@@ -1,6 +1,4 @@
 
-import { expect } from '@playwright/test';
-
 export class CheckoutPage {
 
     constructor(page) {
@@ -14,12 +12,11 @@ export class CheckoutPage {
             '.productinfo a.add-to-cart'
         );
 
-        // Add to cart modal
+        // Cart modal
         this.cartModal = page.locator('#cartModal');
 
         this.viewCartButton = this.cartModal.getByRole(
-            'link',
-            { name: 'View Cart' }
+            'link', { name: 'View Cart' }
         );
 
         // Cart page
@@ -35,8 +32,7 @@ export class CheckoutPage {
         this.commentBox = page.locator('textarea[name="message"]');
 
         this.placeOrderButton = page.getByRole(
-            'link',
-            { name: 'Place Order' }
+            'link', { name: 'Place Order' }
         );
 
         // Payment page
@@ -54,8 +50,7 @@ export class CheckoutPage {
 
         // Order confirmation
         this.orderPlacedMessage = page.getByText(
-            'Order Placed!',
-            { exact: true }
+            'Order Placed!', { exact: true }
         );
 
         this.orderConfirmation = page.getByText(
@@ -64,20 +59,14 @@ export class CheckoutPage {
         );
     }
 
-    // Open products page
-    async openProductsPage() {
-
-        await this.page.goto(`${process.env.BASEURL}/products`);
-
-        await expect(
-            this.page.getByText('All Products', { exact: true })
-        ).toBeVisible();
-    }
-
-    // Add product to cart
+    // Open products page and add product
     async addProductToCart() {
 
-        await expect(this.firstProduct).toBeVisible();
+        const baseURL = process.env.BASEURL.replace(/\/$/, '');
+
+        await this.page.goto(`${baseURL}/products`);
+
+        await this.firstProduct.waitFor({ state: 'visible' });
 
         await this.firstProduct.scrollIntoViewIfNeeded();
 
@@ -85,55 +74,35 @@ export class CheckoutPage {
 
         await this.addToCartButton.click();
 
-        await expect(this.cartModal).toBeVisible();
+        await this.cartModal.waitFor({ state: 'visible' });
 
         await this.viewCartButton.click();
 
-        await expect(this.cartTable).toBeVisible();
+        await this.cartTable.waitFor({ state: 'visible' });
     }
 
     // Proceed to checkout
     async proceedToCheckoutPage() {
 
-        await expect(this.cartTable).toBeVisible();
-
-        await expect(this.proceedToCheckout).toBeVisible();
-
         await this.proceedToCheckout.click();
 
-        await expect(this.deliveryAddress).toBeVisible({
-            timeout: 10000
-        });
+        await this.deliveryAddress.waitFor({ state: 'visible' });
 
-        await expect(this.billingAddress).toBeVisible();
+        await this.billingAddress.waitFor({ state: 'visible' });
     }
 
-    // Verify address details
-    async verifyAddressDetails() {
-
-        await expect(this.deliveryAddress).toBeVisible();
-
-        await expect(this.billingAddress).toBeVisible();
-    }
-
-    // Place order
+    // Enter comment and place order
     async placeOrder(comment) {
 
         await this.commentBox.fill(comment);
 
         await this.placeOrderButton.click();
 
-        await expect(this.nameOnCard).toBeVisible();
+        await this.nameOnCard.waitFor({ state: 'visible' });
     }
 
     // Enter payment details
-    async enterPaymentDetails(
-        name,
-        cardNumber,
-        cvc,
-        month,
-        year
-    ) {
+    async enterPaymentDetails(name, cardNumber, cvc, month, year) {
 
         await this.nameOnCard.fill(name);
 
@@ -151,9 +120,12 @@ export class CheckoutPage {
 
         await this.payButton.click();
 
-        await expect(this.orderPlacedMessage).toBeVisible();
+        await this.orderPlacedMessage.waitFor({
+            state: 'visible'
+        });
 
-        await expect(this.orderConfirmation).toBeVisible();
+        await this.orderConfirmation.waitFor({
+            state: 'visible'
+        });
     }
-
 }
