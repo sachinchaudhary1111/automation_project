@@ -5,7 +5,7 @@ import { HomePage } from '../pages/homePage.js';
 import { ProductsPage } from '../pages/productsPage.js';
 import { CartPage } from '../pages/cartPage.js';
 import { CheckoutPage } from '../pages/checkoutPage.js';
-import { LogoutPage } from '../pages/logoutPage.js';
+import { LogoutPage } from '../pages/logoutpage.js';
 
 export const test = base.extend({
 
